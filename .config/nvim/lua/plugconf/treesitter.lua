@@ -1,4 +1,4 @@
-local max_filesize = 100 * 1024 -- 100KB
+local max_filesize = 1000 * 1024 -- 1000KB
 
 require'nvim-treesitter.configs'.setup {
     ensure_installed = {"c", "cpp", "lua"},
@@ -15,6 +15,6 @@ require'nvim-treesitter.configs'.setup {
                 return true
             end
         end,
-        additional_vim_regex_highlighting = true,
+        additional_vim_regex_highlighting = false,
     }
 }
