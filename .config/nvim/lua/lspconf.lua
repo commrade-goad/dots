@@ -1,8 +1,5 @@
 vim.opt.signcolumn = 'yes'
 
--- require('mason').setup()
--- require('mason-lspconfig').setup()
-
 local lspconfig_defaults = require('lspconfig').util.default_config
 lspconfig_defaults.capabilities = vim.tbl_deep_extend(
     'force',
@@ -45,47 +42,62 @@ if clangd_path ~= "" then
     })
 end
 
-local rust_an_path = vim.fn.exepath("rust-analyzer")
-if rust_an_path ~= "" then
-    require("lspconfig").rust_analyzer.setup({
+local pyright_path = vim.fn.exepath("pyright")
+if pyright_path ~= "" then
+    require("lspconfig").pyright.setup({
         capabilities = capabilities
     })
 end
 
-vim.lsp.config('lua_ls', {
-    on_init = function(client)
-        if client.workspace_folders then
-            local path = client.workspace_folders[1].name
-            if
-                path ~= vim.fn.stdpath('config')
-                and (vim.uv.fs_stat(path .. '/.luarc.json') or vim.uv.fs_stat(path .. '/.luarc.jsonc'))
-                then
-                    return
-                end
-            end
-
-            client.config.settings.Lua = vim.tbl_deep_extend('force', client.config.settings.Lua, {
-                runtime = {
-                    version = 'LuaJIT',
-                    path = {
-                        'lua/?.lua',
-                        'lua/?/init.lua',
-                    },
-                },
-                -- Make the server aware of Neovim runtime files
-                workspace = {
-                    checkThirdParty = false,
-                    library = {
-                        vim.env.VIMRUNTIME,
-                        '${3rd}/luv/library'
-                    }
-                }
-            })
-        end,
-        settings = {
-            Lua = {}
-        }
+local gopls_path = vim.fn.exepath("gopls")
+if gopls_path ~= "" then
+    require("lspconfig").gopls.setup({
+        capabilities = capabilities
     })
+end
+
+-- local rust_an_path = vim.fn.exepath("rust-analyzer")
+-- if rust_an_path ~= "" then
+--     require("lspconfig").rust_analyzer.setup({
+--         capabilities = capabilities
+--     })
+-- end
+
+-- vim.lsp.config('lua_ls', {
+--     on_init = function(client)
+--         if client.workspace_folders then
+--             local path = client.workspace_folders[1].name
+--             if
+--                 path ~= vim.fn.stdpath('config')
+--                 and (vim.uv.fs_stat(path .. '/.luarc.json') or vim.uv.fs_stat(path .. '/.luarc.jsonc'))
+--                 then
+--                     return
+--                 end
+--             end
+--
+--             client.config.settings.Lua = vim.tbl_deep_extend('force', client.config.settings.Lua, {
+--                 runtime = {
+--                     version = 'LuaJIT',
+--                     path = {
+--                         'lua/?.lua',
+--                         'lua/?/init.lua',
+--                     },
+--                 },
+--                 -- Make the server aware of Neovim runtime files
+--                 workspace = {
+--                     checkThirdParty = false,
+--                     library = {
+--                         vim.env.VIMRUNTIME,
+--                         '${3rd}/luv/library'
+--                     }
+--                 }
+--             })
+--         end,
+--         settings = {
+--             Lua = {}
+--         }
+--     }
+-- )
 
 local cmp = require('cmp')
 

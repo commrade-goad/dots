@@ -1,30 +1,15 @@
 return {
+    {"ellisonleao/gruvbox.nvim"},
+
     {"nvim-telescope/telescope.nvim",
         name = "telescope",
     },
 
-    -- {"windwp/nvim-autopairs",
-    --     event = "InsertEnter",
-    --     config = function ()
-    --         require('nvim-autopairs').setup({
-    --             disable_filetype = { "TelescopePrompt" , "vim" },
-    --         })
-    --     end
-    -- },
-
-    {'nvim-treesitter/nvim-treesitter',
-        event = "VeryLazy",
-        config = function()
-            require("plugconf.treesitter")
-        end
-    },
-
+    -- undotree kinda nice if i use it
     {'tpope/vim-fugitive', event = "VeryLazy"},
     {'dhruvasagar/vim-table-mode', event = "InsertEnter"},
 
     {'neovim/nvim-lspconfig'},
-    -- {'williamboman/mason.nvim'},
-    -- {'williamboman/mason-lspconfig.nvim'},
 
     {'hrsh7th/nvim-cmp', event = "InsertEnter"},
     {'hrsh7th/cmp-buffer', event = "InsertEnter"},

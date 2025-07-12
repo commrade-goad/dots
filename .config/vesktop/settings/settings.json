@@ -6,9 +6,8 @@
     "eagerPatches": false,
     "enabledThemes": [
         "custom-font.css",
-        "no-profile-dec.css",
-        "no-animation.css",
-        "square.css"
+        "square.css",
+        "gruvbox.css"
     ],
     "enableReactDevtools": false,
     "frameless": false,
@@ -161,9 +160,6 @@
             "enabled": false
         },
         "DontRoundMyTimestamps": {
-            "enabled": false
-        },
-        "EmoteCloner": {
             "enabled": false
         },
         "Experiments": {
@@ -441,7 +437,10 @@
             "enabled": false
         },
         "ShowMeYourName": {
-            "enabled": true
+            "enabled": true,
+            "displayNames": false,
+            "mode": "user-nick",
+            "inReplies": false
         },
         "ShowTimeoutDuration": {
             "enabled": false
@@ -450,7 +449,9 @@
             "enabled": false
         },
         "SilentTyping": {
-            "enabled": true
+            "enabled": true,
+            "isEnabled": true,
+            "showIcon": false
         },
         "SortFriendRequests": {
             "enabled": false
@@ -573,6 +574,9 @@
         },
         "WebContextMenus": {
             "enabled": true
+        },
+        "ExpressionCloner": {
+            "enabled": false
         }
     },
     "notifications": {
@@ -585,6 +589,6 @@
         "authenticated": false,
         "url": "https://api.vencord.dev/",
         "settingsSync": false,
-        "settingsSyncVersion": 1745157767783
+        "settingsSyncVersion": 1752246437122
     }
 }

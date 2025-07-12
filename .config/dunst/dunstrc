@@ -20,7 +20,7 @@
     progress_bar_max_width = 320
 
     progress_bar_corner_radius = 0
-    highlight = "#fafafa"
+    highlight = "#928374"
 
     indicate_hidden = yes
 
@@ -30,7 +30,7 @@
     text_icon_padding = 0
     frame_width = 1
 
-    frame_color = "#3e3e3e"
+    frame_color = "#928374"
     separator_color = frame
     sort = yes
 
@@ -86,20 +86,20 @@
 
 
 [urgency_low]
-    background = "#1e1e1e"
-    foreground = "#fafafa"
+    background = "#282828"
+    foreground = "#ebdbb2"
     timeout = 10
 
 [urgency_normal]
-    background = "#1e1e1e"
-    foreground = "#fafafa"
+    background = "#282828"
+    foreground = "#ebdbb2"
     timeout = 10
 
 [urgency_critical]
-    background = "#1e1e1e"
-    foreground = "#fafafa"
-    frame_color = "#c4b0b0"
-    highlight = "#c4b0b0"
+    background = "#28282"
+    foreground = "#ebdbb2"
+    frame_color = "#cc241d"
+    highlight = "#cc241d"
     timeout = 0
 
 [history-ignore]

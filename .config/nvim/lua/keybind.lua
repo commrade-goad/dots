@@ -2,7 +2,6 @@ Nvim_cc_start_insert = true
 Nvim_cc_blacklist_dir_name = {"src", "bin"}
 
 local nvim_cc = require("mod.nvim-cc")
-local bj = require("mod.jumpbuff")
 
 vim.keymap.set("n", "J", "mzJ`z")
 vim.keymap.set("i", "<C-c>", "<Esc>")
@@ -20,9 +19,6 @@ vim.keymap.set("n", "<leader>os", ":cd ~/.config/nvim | :Telescope find_files<CR
 vim.keymap.set("n", "<Esc>", ":noh<CR>", { desc = "Clear Search Highlight", silent = true })
 vim.keymap.set("n", "<C-j>", ":m .+1<CR>==", { desc = "Move Line Down" })
 vim.keymap.set("n", "<C-k>", ":m .-2<CR>==", { desc = "Move Line Up" })
-vim.keymap.set("n", "<leader>jj", "<cmd>normal! %<CR>", { desc = "Jump Matching Parenthesis" })
-vim.keymap.set("n", "<leader>jh", "<cmd>normal! ^<CR>", { desc = "Jump to Line Start" })
-vim.keymap.set("n", "<leader>jl", "<cmd>normal! $<CR>", { desc = "Jump to Line End" })
 vim.keymap.set("n", "<leader><leader>x", "<cmd>source %<CR>", { desc = "Source Current File (Lua)" })
 vim.keymap.set("n", "<leader>.", "<cmd>Ex<CR>", { desc = "Open Netrw" })
 vim.keymap.set("n", "<leader>mp", "<cmd>Man<CR>", { desc = "Open man page of the current word" })
@@ -31,9 +27,6 @@ vim.keymap.set("n", "<leader>mp", "<cmd>Man<CR>", { desc = "Open man page of the
 vim.keymap.set("v", "<leader>y", "\"+y", { desc = "Yank/Copy to System Clipboard" })
 vim.keymap.set("v", "<C-j>", ":m '>+1<CR>gv=gv", { desc = "Move Selection Down" })
 vim.keymap.set("v", "<C-k>", ":m '<-2<CR>gv=gv", { desc = "Move Selection Up" })
-vim.keymap.set("v", "<leader>jj", "<cmd>normal! %<CR>", { desc = "Jump Matching Parenthesis" })
-vim.keymap.set("v", "<leader>jh", "<cmd>normal! ^<CR>", { desc = "Jump to Line Start" })
-vim.keymap.set("v", "<leader>jl", "<cmd>normal! $<CR>", { desc = "Jump to Line End" })
 vim.keymap.set("v", "mf", ":normal mf<CR>", { desc = "Mark File (netrw)" })
 -- NETRW: SHIFT+I > show banner
 -- NETRW: i > change view
@@ -44,7 +37,6 @@ vim.keymap.set("t", "<leader><Esc>", "<C-\\><C-n>", { desc = "Exit Terminal Mode
 -- Function mappings
 vim.keymap.set("n", "<leader>dl", function()
     local cursor_pos = vim.api.nvim_win_get_cursor(0)
-    print(cursor_pos)
     vim.cmd("normal! yyp")
     vim.api.nvim_win_set_cursor(0, { cursor_pos[1] + 1, cursor_pos[2] })
 end, { desc = "Duplicate Line with Cursor" })
@@ -84,14 +76,15 @@ vim.keymap.set("n", "<leader>lfb", ":lua vim.lsp.buf.format()<CR>", { desc = "Fo
 vim.keymap.set("n", "<leader>lqf", ":lua vim.diagnostic.setqflist()<CR>", { desc = "Quickfix List" })
 
 -- Compiler mappings (assuming nvim_cc is defined elsewhere)
-vim.keymap.set("n", "<leader>cC", function() nvim_cc.input_compile_command() end, { desc = "Input Compile Command" })
+vim.keymap.set("n", "<leader>cC", function()
+    nvim_cc.input_compile_command()
+    nvim_cc.run_compile_command()
+end, { desc = "Input Compile Command" })
 vim.keymap.set("n", "<leader>cc", function()
-    if Nvim_cc_term_buffn == nil or vim.fn.bufexists(Nvim_cc_term_buffn) ~= 1 then
-        nvim_cc.run_compile_command()
-    else
+    if Nvim_cc_term_buffn ~= nil and vim.fn.bufexists(Nvim_cc_term_buffn) == 1 then
         vim.api.nvim_buf_delete(Nvim_cc_term_buffn, { force = true })
-        nvim_cc.run_compile_command()
     end
+    nvim_cc.run_compile_command()
 end, { desc = "Run Compile Command" })
 vim.keymap.set("n", "<leader>co", function() Nvim_cc_compile_command = "" end, { desc = "Clear compile command" })
 vim.keymap.set("n", "<leader>cf", function() nvim_cc.set_compile_command_from_file() end, { desc = "Set Compile Command From File" })
@@ -102,16 +95,3 @@ vim.keymap.set("n", "<leader>cs", function()
 end, { desc = "Sync Directory & Set Compile Command" })
 vim.keymap.set("n", "<leader>cw", function() nvim_cc.export_compile_command() end, { desc = "Export Compile Command" })
 vim.keymap.set("n", "<leader>cj", function() nvim_cc.jump_to_error_position() end, { desc = "Jump to Error Position" })
-
--- Jump buffer mappings (assuming bj is defined elsewhere)
-vim.keymap.set("n", "<C-s>a", function() bj.add_jumpbuff() end, { desc = "Add current buf to jlist" })
-vim.keymap.set("n", "<C-s>c", function() JumpBuffTable = {} end, { desc = "Clear jlist" })
-vim.keymap.set("n", "<C-s>p", function() bj.prev_jumpbuff() end, { desc = "Go to prev buf" })
-vim.keymap.set("n", "<C-s>n", function() bj.next_jumpbuff() end, { desc = "Go to next buf" })
-vim.keymap.set("n", "<C-s>r", function() bj.rem_jumpbuff() end, { desc = "Remove current buf from jlist" })
-vim.keymap.set("n", "<C-s>1", function() bj.jumpto_jumpbuff(1) end, { desc = "Jump to buf n1" })
-vim.keymap.set("n", "<C-s>2", function() bj.jumpto_jumpbuff(2) end, { desc = "Jump to buf n2" })
-vim.keymap.set("n", "<C-s>3", function() bj.jumpto_jumpbuff(3) end, { desc = "Jump to buf n3" })
-vim.keymap.set("n", "<C-s>m1", function() bj.move_jumpbuff_to(1) end, { desc = "Move CBuf to n1" })
-vim.keymap.set("n", "<C-s>m2", function() bj.move_jumpbuff_to(2) end, { desc = "Move CBuf to n2" })
-vim.keymap.set("n", "<C-s>m3", function() bj.move_jumpbuff_to(3) end, { desc = "Move CBuf to n3" })

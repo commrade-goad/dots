@@ -25,6 +25,7 @@ git
 glfw
 glu
 go
+gopls
 gparted
 grim
 grub
@@ -47,9 +48,9 @@ libpulse
 libreoffice-fresh
 libva-utils
 libvdpau-va-gl
+linux
 linux-firmware
-linux-zen
-linux-zen-headers
+linux-headers
 llvm
 lsp-plugins-gst
 lxsession-gtk3
@@ -76,6 +77,7 @@ pipewire-jack
 pipewire-pulse
 playerctl
 poppler
+pyright
 qt5ct
 qt6ct
 radeontop
@@ -100,7 +102,6 @@ unzip
 v4l2loopback-dkms
 v4l2loopback-utils
 vesktop-bin
-vim
 vulkan-mesa-layers
 vulkan-radeon
 waifu2x-ncnn-vulkan
@@ -123,7 +124,6 @@ xorg-xhost
 xorg-xinit
 xorg-xwayland
 yay-bin
-yay-bin-debug
 yazi
 yt-dlp
 zathura-pdf-poppler
