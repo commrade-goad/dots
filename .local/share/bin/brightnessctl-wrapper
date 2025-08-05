@@ -7,5 +7,5 @@ elif [ "$mode" = "lower" ]; then
     brightnessctl s 5%-
 fi
 brightness=$(brightnessctl g)
-percent=$(( brightness * 100 / 255 ))
+percent=$(( brightness * 100 / 60395 ))
 notify-send -t 500 "Bri: $percent%"

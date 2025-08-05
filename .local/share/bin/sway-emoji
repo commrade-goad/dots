@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 
-# USER_CHOICE=$(sed '1,/^### DATA ###$/d' $0 | wmenu -l 10 -bi -f "Iosevka Nerd Font Mono 12" -N 2D353B -n D3C6AA -S A7C080 -s 2D353B -M A7C080 -m 2D353B -p'Emoji ' -i | cut -d ' ' -f 1 | tr -d '\n')
-USER_CHOICE=$(sed '1,/^### DATA ###$/d' $0 | wmenu -l 10 -bi -f "Iosevka Nerd Font Mono 12" -N 000000 -n aaaaaa -S dddddd -s 000000 -M dddddd -m 000000 -p'Emoji ' -i | cut -d ' ' -f 1 | tr -d '\n')
-wtype $USER_CHOICE
-wl-copy $USER_CHOICE
+USER_CHOICE=$(sed '1,/^### DATA ###$/d' $0 | wmenu "$@" -i | cut -d ' ' -f 1 | tr -d '\n')
+# USER_CHOICE=$(sed '1,/^### DATA ###$/d' $0 | wmenu -l 10 -bi -f "Iosevka Nerd Font Mono 12" -N 1e1e1e -n ffffff -S 3e3e3e -s ffffff -i | cut -d ' ' -f 1 | tr -d '\n')
+wtype $USER_CHOICE && wl-copy $USER_CHOICE
 exit
+
 ### DATA ###
 😀 grinning face face smile happy joy :D grin
 😃 grinning face with big eyes face happy joy haha :D :) smile funny
