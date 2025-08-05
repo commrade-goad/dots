@@ -1,5 +1,8 @@
 # MY DOTS
 
+## NOTE
+__BUILD YOUR OWN NEOVIM BTW.__
+
 ## LOOKS
 ![Screenshot](./.github/sc.png)
 
