@@ -8,14 +8,6 @@ if Nvim_cc_split_size == nil then
     Nvim_cc_split_size = 15
 end
 
-if Nvim_cc_auto_read == nil then
-    Nvim_cc_auto_read = false
-end
-
-if Nvim_cc_auto_sync == nil then
-    Nvim_cc_auto_sync = false
-end
-
 if Nvim_cc_file_name == nil or Nvim_cc_file_name == "" then
     Nvim_cc_file_name = "nvim-cc.txt"
 end
@@ -33,10 +25,6 @@ if Nvim_cc_start_insert == nil then
 end
 
 function M.set_compile_command_from_file()
-    -- || OLD WAYS TO DO IT : WILL BE AN OPTION IN THE FUTURE. ||
-    -- local current_buffer = vim.api.nvim_get_current_buf()
-    -- local current_file = vim.api.nvim_buf_get_name(current_buffer)
-    -- local directory = vim.fn.fnamemodify(current_file, ":h")
     local directory = vim.fn.getcwd(0, 0);
 
     for i = 1, #Nvim_cc_blacklist_dir_name, 1 do
@@ -51,8 +39,7 @@ function M.set_compile_command_from_file()
 
     if success and #file_content > 0 then
         Nvim_cc_compile_command = ""
-        for index in pairs(file_content)
-        do
+        for index in pairs(file_content) do
             if string.sub(file_content[index], 1, 1) == "#" then
                 local filtered_str = string.sub(file_content[index], 2, #file_content[index])
                 filtered_str = filtered_str:match("^%s*(.-)%s*$")
@@ -73,6 +60,7 @@ function M.set_compile_command_from_file()
             end
             ::continue::
         end
+        vim.opt_local.makeprg = Nvim_cc_compile_command
         print("nvim-cc : " .. Nvim_cc_compile_command)
     end
 end
@@ -90,8 +78,8 @@ function M.input_compile_command()
     if compile_command ~= "" then
         Nvim_cc_compile_command = compile_command
     end
+    vim.opt_local.makeprg = Nvim_cc_compile_command
 end
-
 function M.run_compile_command()
     if Nvim_cc_compile_command == "" or Nvim_cc_compile_command == nil then
         print("There is no compile command specified!")
@@ -111,15 +99,6 @@ function M.run_compile_command()
     if Nvim_cc_start_insert == true then
         vim.cmd("startinsert")
     end
-end
-
-function M.run_compile_command_silent()
-    if Nvim_cc_compile_command == "" or Nvim_cc_compile_command == nil then
-        print("There is no compile command specified!")
-        return
-    end
-    local cmd = ":!" .. Nvim_cc_compile_command
-    vim.cmd(cmd)
 end
 
 function M.sync_directory_to_buffer()
@@ -197,22 +176,27 @@ function M.jump_to_error_position()
     end
 end
 
-if Nvim_cc_auto_read == true then
-    vim.api.nvim_create_autocmd({ "BufWinEnter", "BufEnter", "VimEnter" }, {
-        group = vim.api.nvim_create_augroup("nvim-cc-autoread", { clear = true }),
-        callback = function()
-            M.set_compile_command_from_file()
-        end
-    })
-end
+function M.default_setup()
+    Nvim_cc_start_insert = false
+    Nvim_cc_blacklist_dir_name = {"src", "bin"}
 
-if Nvim_cc_auto_sync == true then
-    vim.api.nvim_create_autocmd({ "BufWinEnter", "BufEnter", "VimEnter" }, {
-        group = vim.api.nvim_create_augroup("nvim-cc-autosync", { clear = true }),
-        callback = function()
-            M.sync_directory_to_buffer()
+    vim.keymap.set("n", "<leader>cC", function()
+        M.input_compile_command()
+    end, { desc = "Input Compile Command" })
+    vim.keymap.set("n", "<leader>cc", function()
+        if Nvim_cc_term_buffn ~= nil and vim.fn.bufexists(Nvim_cc_term_buffn) == 1 then
+            vim.api.nvim_buf_delete(Nvim_cc_term_buffn, { force = true })
         end
-    })
+        M.run_compile_command()
+    end, { desc = "Run Compile Command" })
+    vim.keymap.set("n", "<leader>co", function() Nvim_cc_compile_command = "" end, { desc = "Clear compile command" })
+    vim.keymap.set("n", "<leader>cf", function() M.set_compile_command_from_file() end, { desc = "Set Compile Command From File" })
+    vim.keymap.set("n", "<leader>cs", function()
+        M.sync_directory_to_buffer()
+        M.set_compile_command_from_file()
+    end, { desc = "Sync Directory & Set Compile Command" })
+    vim.keymap.set("n", "<leader>cw", function() M.export_compile_command() end, { desc = "Export Compile Command" })
+    vim.keymap.set("n", "<leader>cj", function() M.jump_to_error_position() end, { desc = "Jump to Error Position" })
 end
 
 return M
