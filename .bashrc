@@ -19,7 +19,7 @@ export GNUPGHOME="$HOME/.local/share/gnupg"
 export npm_config_cache="$HOME/.cache/npm"
 export CARGO_HOME="$HOME/.cache/cargo"
 export RUSTUP_HOME="$HOME/.local/opt/rustup"
-export ACCENT_COLOR="928374"
+export ACCENT_COLOR="7E9CD8"
 export PROMPT_DIRTRIM=2
 export QT_QPA_PLATFORMTHEME=qt6ct
 
@@ -50,7 +50,8 @@ _custom_sway()
     loginctl kill-session $XDG_SESSION_ID
 }
 
-y() {
+y()
+{
     local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
     yazi "$@" --cwd-file="$tmp"
     if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
@@ -59,7 +60,6 @@ y() {
     rm -f -- "$tmp"
 }
 
-eval "$(zoxide init bash)"
 eval "$(fzf --bash)"
 
 bind '"\e[A": history-search-backward'
@@ -80,6 +80,8 @@ alias rsync="rsync -ah --info=progress2"
 alias reloadmime="update-desktop-database ~/.local/share/applications/"
 alias clean-orphan="sudo pacman -Qtdq | sudo pacman -Rns -"
 alias clean-orphan-all="sudo pacman -Qttdq | sudo pacman -Rns -"
+
+alias restartvpn="sudo systemctl restart tailscaled"
 
 alias cddoc="cd `xdg-user-dir DOCUMENTS`"
 alias cddow="cd `xdg-user-dir DOWNLOADS`"

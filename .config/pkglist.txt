@@ -9,6 +9,7 @@ bluez
 brightnessctl
 btop
 btrfs-progs
+cgdb
 chafa
 clang
 cmake
@@ -25,7 +26,6 @@ git
 glfw
 glu
 go
-gopls
 gparted
 grim
 grub
@@ -59,7 +59,6 @@ man-pages
 meson
 mpv
 mpv-mpris
-neovim
 networkmanager
 ninja
 nodejs
@@ -77,7 +76,6 @@ pipewire-jack
 pipewire-pulse
 playerctl
 poppler
-pyright
 qt5ct
 qt6ct
 radeontop
@@ -94,7 +92,7 @@ swaylock
 swww
 timeshift
 tmux
-ttf-iosevka-nerd
+ttf-iosevkaterm-nerd
 tuned
 ufw
 unrar
@@ -128,5 +126,4 @@ yazi
 yt-dlp
 zathura-pdf-poppler
 zip
-zoxide
 zram-generator
