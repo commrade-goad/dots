@@ -1,0 +1,14 @@
+%
+lib = require("config.wrapper")
+c = lib.colors
+
+function put(stuff)
+    return string.format("#ff\%s", lib.strip_prefix(lib.num_to_hex(stuff)))
+    -- return string.format("#ff\%s", lib.to_little_endian(stuff))
+end
+%\
+\
+[ColorScheme]
+active_colors=%$put(c.t_b_white)%, %$put(c.t_n_black)%, %$put(c.t_d_green)%, %$put(c.t_d_cyan)%, %$put(c.t_n_blue)%, %$put(c.t_b_white)%, %$put(c.t_n_white)%, %$put(c.t_n_white)%, %$put(c.t_d_white)%, %$put(c.t_n_black)%, %$put(c.t_n_black)%, #ff000000, %$put(c.accent1)%, %$put(c.t_n_white)%, %$put(c.t_b_white)%, %$put(c.t_d_red)%, %$put(c.t_n_black)%, %$put(c.t_n_black)%, %$put(c.t_d_blue)%, %$put(c.t_n_white)%, %$put(c.accent1)%
+inactive_colors=%$put(c.t_b_white)%, %$put(c.t_n_black)%, %$put(c.t_d_green)%, %$put(c.t_d_cyan)%, %$put(c.t_n_blue)%, %$put(c.t_b_white)%, %$put(c.t_n_white)%, %$put(c.t_n_white)%, %$put(c.t_d_white)%, %$put(c.t_n_black)%, %$put(c.t_n_black)%, #ff000000, %$put(c.accent1)%, %$put(c.t_n_white)%, %$put(c.t_b_white)%, %$put(c.t_d_red)%, %$put(c.t_n_black)%, %$put(c.t_n_black)%, %$put(c.t_d_blue)%, %$put(c.t_n_white)%, %$put(c.accent1)%
+disabled_colors=%$put(c.t_b_white)%, %$put(c.t_n_black)%, %$put(c.t_d_green)%, %$put(c.t_d_cyan)%, %$put(c.t_n_blue)%, %$put(c.t_b_white)%, %$put(c.t_n_white)%, %$put(c.t_n_white)%, %$put(c.t_d_white)%, %$put(c.t_n_black)%, %$put(c.t_n_black)%, #ff000000, %$put(c.accent1)%, %$put(c.t_n_white)%, %$put(c.t_b_white)%, %$put(c.t_d_red)%, %$put(c.t_n_black)%, %$put(c.t_n_black)%, %$put(c.t_d_blue)%, %$put(c.t_n_white)%, %$put(c.accent1)%

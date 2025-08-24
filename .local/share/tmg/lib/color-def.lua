@@ -1,0 +1,22 @@
+return {
+	color00 = 0x171a17,
+	color01 = 0x8ea2d5,
+	color02 = 0x89c995,
+	color03 = 0x82bebe,
+	color04 = 0xc1374e,
+	color05 = 0xad82be,
+	color06 = 0xd7d880,
+	color07 = 0xa5b8a6,
+	color08 = 0x2e332e,
+	color09 = 0x99afe6,
+	color10 = 0x9ae3a8,
+	color11 = 0x93d8d8,
+	color12 = 0xdb3e58,
+	color13 = 0xc493d8,
+	color14 = 0xe4e688,
+	color15 = 0xbcd1bd,
+	color16 = 0x454d45,
+	color17 = 0x8e9e8f,
+	accent1 = 0x92bc94,
+	accent2 = 0xa5b8a6
+}

@@ -7,7 +7,7 @@
         :y "0%"
         :width "38px"
         :height "100%"
-        :anchor "center left")
+        :anchor "center right")
     :exclusive true
     :stacking "fg"
     :windowtype "dock"
@@ -16,7 +16,7 @@
 (defwindow calendar
     :monitor 0
     :geometry (geometry
-        :x "0.3%"
+        :x "77.8%"
         :y "73%"
         :width "20%"
         :height "15%")

@@ -1,12 +1,10 @@
-# See dunst(5) for all configuration options
-
 [global]
     monitor = 0
     follow = mouse
 
     width = (100, 320)
     height = (0,300)
-    origin = top-right
+    origin = top-left
 
     offset = 10x10
     scale = 0
@@ -19,8 +17,7 @@
     progress_bar_min_width = 150
     progress_bar_max_width = 320
 
-    progress_bar_corner_radius = 2
-    highlight = "#C4B0C4"
+    highlight = "#92BC94"
 
     indicate_hidden = yes
 
@@ -30,18 +27,16 @@
     text_icon_padding = 0
     frame_width = 2
 
-    frame_color = "#C4B0C4"
+    frame_color = "#92BC94"
     separator_color = frame
     sort = yes
 
-    font = Iosevka Nerd Font Mono 12
+    font = IosevkaTerm Nerd Font Mono 12
     line_height = 0
 
     markup = full
     format = "<b>%s</b>\n%b"
 
-    # Alignment of message text.
-    # Possible values are "left", "center" and "right".
     alignment = left
     vertical_alignment = center
 
@@ -63,8 +58,6 @@
     sticky_history = yes
     history_length = 20
 
-    ### Misc/Advanced ###
-
     dmenu = /usr/bin/rofi --dmenu -p dunst:
     browser = /usr/bin/xdg-open
     always_run_script = true
@@ -84,22 +77,21 @@
 [experimental]
     per_monitor_dpi = false
 
-
 [urgency_low]
-    background = "#1e1e1e"
-    foreground = "#C4B0C4"
+    background = "#171A17"
+    foreground = "#BCD1BD"
     timeout = 10
 
 [urgency_normal]
-    background = "#1e1e1e"
-    foreground = "#C4B0C4"
+    background = "#171A17"
+    foreground = "#BCD1BD"
     timeout = 10
 
 [urgency_critical]
-    background = "#1e1e1e"
-    foreground = "#c4b0b0"
-    frame_color = "#c4b0b0"
-    highlight = "#c4b0b0"
+    background = "#171A17"
+    foreground = "#C1374E"
+    frame_color = "#C1374E"
+    highlight = "#C1374E"
     timeout = 0
 
 [history-ignore]

@@ -38,5 +38,4 @@
 
 ## NOTE
 
-- For setting up xorg to use sane default trackpad copy `40-libinput.conf` to `/etc/X11/xorg.conf.d/40-libinput.conf`
-- `./pkglist-new.txt` is for minimal Xorg + dwm setup.
+Dont forget to compile your own neovim!
