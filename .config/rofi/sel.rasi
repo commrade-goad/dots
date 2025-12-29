@@ -1,14 +1,14 @@
 * {
-    bg-col:  #1e1e1e;
-    bg-col-light: #1e1e1e;
-    border-col: #fafafa;
-    selected-col: #1e1e1e;
-    fg-col: #fafafa;
-    grey: #6e6e6e;
-    accent-color: #C4B0C4;
+    bg-col: #14141A;
+    bg-col-light: #14141A;
+    border-col: #14141A;
+    selected-col: #14141A;
+    fg-col: #C8D1D0;
+    grey: #292933;
+    accent-color: #8FBCDD;
 
     width: 720;
-    font: "Iosevka Nerd Font Mono 14";
+    font: "SeriousShanns Nerd Font Mono 14";
 }
 
 element-text, element-icon , mode-switcher {
@@ -89,7 +89,7 @@ button {
     padding: 5px;
     background-color: @bg-col-light;
     text-color: @grey;
-    vertical-align: 0.5;
+    vertical-align: 0.5; 
     horizontal-align: 0.5;
     border-radius: 0;
 }
@@ -98,4 +98,3 @@ button selected {
   background-color: @bg-col;
   text-color: @accent-color;
 }
-

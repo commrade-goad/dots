@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
 
-# USER_CHOICE=$(sed '1,/^### DATA ###$/d' $0 | wmenu -l 10 -bi -f "Iosevka Nerd Font Mono 12" -N 2D353B -n D3C6AA -S A7C080 -s 2D353B -M A7C080 -m 2D353B -p'Emoji ' -i | cut -d ' ' -f 1 | tr -d '\n')
-USER_CHOICE=$(sed '1,/^### DATA ###$/d' "$0" | dmenu -fn "Iosevka Nerd Font" -nb "#1e1e1e" -nf "#afafaf" -sb "#C4B0C4" -sf "#1e1e1e" | cut -d ' ' -f 1 | tr -d '\n')
+USER_CHOICE=$(
+    sed '1,/^### DATA ###$/d' "$0" \
+    | dmenu "$@" \
+    | cut -d ' ' -f 1 \
+    | tr -d '\n'
+)
 
-xdotool type $USER_CHOICE
+# xdotool type $USER_CHOICE
 echo $USER_CHOICE | xclip -selection clipboard
 exit
+
 ### DATA ###
 😀 grinning face face smile happy joy :D grin
 😃 grinning face with big eyes face happy joy haha :D :) smile funny

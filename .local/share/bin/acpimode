@@ -1,0 +1,11 @@
+#!/bin/bash
+# NOTE: Check this file for more info
+# cat /sys/firmware/acpi/platform_profile_choices
+
+PROFILE=$1
+if [[ $PROFILE =~ ^(balanced|performance|low-power)$ ]]; then
+    echo $PROFILE | sudo tee /sys/firmware/acpi/platform_profile
+    echo "Set platform profile to $PROFILE"
+else
+    echo "Usage: $0 [balanced|performance|low-power]"
+fi

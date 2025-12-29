@@ -1,1 +1,7 @@
-/home/goad/Documents/dev/local-dev/shell/fomu.sh
+#!/usr/bin/env bash
+
+fodir="$HOME/Documents/dev/local-dev/shell/fuzzy-open.sh"
+# musdir=$(xdg-user-dir MUSIC)
+musdir=/hdd/Music
+cd $musdir
+$fodir -c '*.wav&*.mp3&*.flac'

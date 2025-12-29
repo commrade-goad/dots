@@ -1,23 +1,25 @@
-(include "./bar.yuck")
-(include "./calendar.yuck")
+; -*- mode: lisp; -*-
 
-(defwindow bar
+(include "./calendar.yuck")
+(include "./glance.yuck")
+
+(defwindow glance
     :monitor 0
     :geometry (geometry :x "0%"
-        :y "0%"
-        :width "38px"
-        :height "100%"
-        :anchor "center left")
-    :exclusive true
+                        :y "0%"
+                        ;; :width "25%"
+                        ;; :height "25%"
+                        :anchor "bottom right")
+    :exclusive false
     :stacking "fg"
-    :windowtype "dock"
-    (bar))
+    :windowtype "normal"
+    (glance))
 
 (defwindow calendar
     :monitor 0
     :geometry (geometry
-        :x "0.3%"
-        :y "73%"
-        :width "20%"
-        :height "15%")
+               :x "50%"
+               :y "70.4%"
+               :width "20%"
+               :height "15%")
     (cal))

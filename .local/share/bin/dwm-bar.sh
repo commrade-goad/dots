@@ -5,8 +5,8 @@ while true; do
     TIME=$(date "+%H:%M")
 
     # Change BAT0 to your battery device if different
-    BAT_PATH_CAP="/sys/class/power_supply/BAT1/capacity"
-    BAT_PATH_STAT="/sys/class/power_supply/BAT1/status"
+    BAT_PATH_CAP="/sys/class/power_supply/BAT0/capacity"
+    BAT_PATH_STAT="/sys/class/power_supply/BAT0/status"
     if [ -f "$BAT_PATH_CAP" ]; then
         BAT=$(cat "$BAT_PATH_CAP")
     else
@@ -20,7 +20,7 @@ while true; do
         fi
     fi
 
-    xsetroot -name " BAT : $BAT  |  $TIME - $DATE  | "
+    xsetroot -name "[B: $BAT] [DT: $TIME - $DATE]"
     sleep 30
 done
 

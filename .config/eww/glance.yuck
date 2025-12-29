@@ -1,0 +1,122 @@
+; -*- mode: lisp; -*-
+
+(defwidget glance []
+    (box :orientation "h"
+         :space-evenly false
+         :class "glance-box"
+         (datetime)
+         (separator)
+         (music)
+         (hide)
+         (battery)
+         (systray :class "systray"
+                  :spacing 10
+                  :orientation "v"
+                  :space-evenly true
+                  :icon-size 16
+                  :prepend-new true
+                  )
+         (separator)
+         (workspace-widget)
+         ;; (other-widget)
+        )
+)
+
+(defwidget datetime []
+  (box :class "datetime"
+       "${hours}:${minutes} ${d_m_time}"
+       )
+  )
+
+(defwidget separator []
+    (box :class "separator"
+        :orientation "h"
+        :space-evenly false
+        :halign "center"
+        :valign "center"
+        :width 16
+        (label :text "|")))
+
+(defwidget workspace-widget []
+    (box
+        :class "workspace-widget"
+        :space-evenly false
+        :halign "end"
+        :valign "end"
+        :orientation "h"
+        (for workspace in workspaces
+            (workspace-button :workspace workspace))))
+
+(defwidget workspace-button [workspace]
+    (button
+        :class "workspace-button ${workspace.active ? 'active' : ''}"
+        :onclick "hyprctl dispatch workspace ${workspace.id}"
+        :tooltip "Workspace ${workspace.w.id}: ${workspace.windows} window(s)"
+        :halign "center"
+        :width 42
+        :height 30
+        "${workspace.id}"))
+
+(defwidget music []
+  (eventbox :class "button"
+            (button :class "button_inner"
+                    :onclick "playerctl play-pause"
+                    :tooltip "${music_info}"
+                    :halign "center"
+                    :valign "center"
+                    {music != "Playing" ? "m:(s)" : "m:(p)" }
+                    )
+            )
+  )
+
+(defwidget battery []
+    (eventbox :class "button"
+        (box :class "button_inner"
+            :orientation "h"
+            :halign "center"
+            :valign "center"
+            :space-evenly false
+            {battery_charging == "Charging" ? "(C)" : "(D)"} ":${battery}%"
+        )
+    )
+)
+
+(defwidget hide []
+  (eventbox :class "button"
+            (button :class "button_inner"
+                    :orientation "h"
+                    :halign "center"
+                    :valign "center"
+                    :onclick "eww close glance"
+                    "g:(s)"
+                    )
+            )
+  )
+
+(defpoll music :initial ""
+    :interval "200ms"
+    "playerctl status")
+
+(deflisten music_info :initial ""
+    "playerctl --follow metadata --format '{{ artist }} - {{ title }}' || true")
+
+(defpoll battery :initial ""
+    :interval "15s"
+    "cat /sys/class/power_supply/BAT0/capacity")
+
+(defpoll battery_charging :initial ""
+    :interval "10s"
+    "cat /sys/class/power_supply/BAT0/status")
+
+(defpoll hours :interval "10s"
+    "date '+%H'")
+
+(defpoll minutes :interval "10s"
+    "date '+%M'")
+
+(defpoll d_m_time :interval "1h"
+    "date '+%d/%m/%y'"
+)
+
+(deflisten workspaces :initial "[]"
+    "~/.config/eww/scripts/get-workspace.sh")

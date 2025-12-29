@@ -1,0 +1,25 @@
+%
+lib = require("config.wrapper")
+c = lib.colors
+
+function put(stuff)
+    return lib.wrap_with(lib.num_to_hex(stuff), '"')
+end
+%\
+\
+pragma Singleton
+import QtQuick
+
+QtObject {
+    property color background: %$put(c.bgcolor)%
+    property color foreground: %$put(c.fgcolor)%
+    property color active: %$put(c.accent1)%
+    property color inactive: %$put(c.inactive)%
+    property color red: %$put(c.t_n_red)%
+
+    property string fontFamily: %$lib.wrap_with(c.font, '"')%
+    property int fontSize: %$c.font_size + 2%
+
+    property int barHeight: 24
+    property int barSpacing: 10
+}

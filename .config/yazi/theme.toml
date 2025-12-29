@@ -2,6 +2,12 @@
 sep_left = { open = "", close = "" }
 sep_right = { open = "", close = "" }
 
+[tabs]
+active    = { fg = "white", bg = "black" }
+inactive  = { fg = "black", bg = "white" }
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
 [mode]
 normal_main = { fg = "white", bg = "black" }
 normal_alt  = { fg = "black", bg = "white" }

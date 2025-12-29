@@ -1,0 +1,31 @@
+%
+lib = require("config.wrapper")
+c = lib.colors
+
+function put(stuff)
+    return lib.wrap_with(lib.num_to_hex(stuff), '"')
+end
+%\
+\
+local custom_color = {
+    base00 = %$put(c.bgcolor)%,
+    base01 = %$put(c.t_surface)%,
+    base02 = %$put(c.t_n_black)%,
+    base03 = %$put(c.t_b_black)%,
+    base04 = %$put(c.t_d_white)%,
+    base05 = %$put(c.fgcolor)%,
+    base06 = %$put(c.t_cur_color)%,
+    base07 = %$put(c.t_d_white)%,
+    base08 = %$put(c.fgcolor)%,
+    base09 = %$put(c.fgcolor)%,
+    base0A = %$put(c.t_n_green)%,
+    base0B = %$put(c.t_n_green)%,
+    base0C = %$put(c.t_n_cyan)%,
+    base0D = %$put(c.t_n_yellow)%,
+    base0E = %$put(c.accent1)%,
+    base0F = %$put(c.fgcolor)%
+}
+
+-- vim.api.nvim_set_hl(0, "TrailingWhitespace", { bg = %$put(c.t_d_red)% })
+
+return custom_color

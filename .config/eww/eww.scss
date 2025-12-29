@@ -1,186 +1,135 @@
-$foreground: #FaFaFa;
-$background: #1E1E1E;
+$foreground: #C8D1D0;
+$background: #14141A;
 
 // Regular colors
-$regular0: #8A8A8A;
-$regular1: #C4B0B0; // barely reddish
-$regular2: #B0C4B0; // barely greenish
-$regular3: #C4C4B0; // barely yellowish
-$regular4: #B0B0C4; // barely bluish
-$regular5: #C4B0C4; // barely purplish
-$regular6: #B0C4C4; // barely cyan
-$regular7: #D1D1D1;
+$regular0: #292933;
+$regular1: #A77188;
+$regular2: #7BA570;
+$regular3: #AE896F;
+$regular4: #645BAE;
+$regular5: #A672B4;
+$regular6: #8FBCDD;
+$regular7: #B0B8B7;
 
 // Bright colors
-$bright0: #A0A0A0;
-$bright1: #D0B8B8;
-$bright2: #B8D0B8;
-$bright3: #D0D0B8;
-$bright4: #B8B8D0;
-$bright5: #D0B8D0;
-$bright6: #B8D0D0;
-$bright7: #E0E0E0;
+$bright0: #3D3D4D;
+$bright1: #C1829D;
+$bright2: #8EBF81;
+$bright3: #C89D7F;
+$bright4: #7368C8;
+$bright5: #BE82CE;
+$bright6: #95C3E6;
+$bright7: #C8D1D0;
 
 // Dim colors
-$dim0: #6E6E6E;
-$dim1: #3A2E2E;
-$dim2: #2E3A2E;
-$dim3: #3A3A2E;
-$dim4: #2E2E3A;
-$dim5: #3A2E3A;
-$dim6: #2E3A3A;
-$dim7: #2E2E2E;
+$dim0: #14141A;
+$dim1: #A77188;
+$dim2: #7BA570;
+$dim3: #AE896F;
+$dim4: #645BAE;
+$dim5: #A672B4;
+$dim6: #8FBCDD;
+$dim7: #979E9D;
 
-$accent: $regular5;
+$accent: #8FBCDD;
 
-$bar-bg: $background;
-$text-color: $regular7;
-$hover-color: $bright5;
+$bar-bg: #14141A;
+$text-color: #C8D1D0;
+$hover-color: #B0B8B7;
 
 * {
-  all: unset;
+    all: unset;
 }
 
-.bar {
-  font-family: "Iosevka Nerd Font, Noto Sans CJK HK";
-  font-size: 15px;
-  background-color: $bar-bg;
-  color: $text-color;
-  color: $accent;
+.glance-box {
+    font-family: "SeriousShanns Nerd Font Mono, Noto Sans CJK HK";
+    font-size: 18px;
+    background-color: $bar-bg;
+    border: 2px solid $accent;
+    padding: 5px;
+    border-radius: 0px;
 }
 
-.sidestuff {
-  slider {
-    color: $accent;
-  }
+.workspace-widget {
+    padding: 5px;
+    background-color: $bar-bg;
 }
 
 .workspace-button {
-  padding-bottom: 8px;
-  padding-top: 8px;
+    border-radius: 0px;
+}
+
+.workspace-button:hover {
+    border: 1px solid $accent;
+    color: $accent;
 }
 
 .workspace-button.active {
-  color: $foreground;
-  font-weight: bold;
+    background: $accent;
+    color: $bar-bg;
+    font-weight: bold;
+}
+
+.button:hover, .date_button:hover, .battery:hover {
+    border-radius: 0px;
+    border: 1px solid $accent;
+    color: $accent;
+}
+
+.datetime, .button, .button_inner, .battery_inner {
+    padding: 3px;
+    margin: 5px;
 }
 
 .separator {
-  color: $dim0
-}
-
-.battery_inner  {
-  font-weight: bold;
-  margin-bottom: 4px;
-  margin-top: 4px;
-}
-
-.battery:hover {
-  color: $foreground;
-}
-
-.time_inner {
-  font-weight: bold;
-  margin-top: 4px;
-  margin-bottom: 8px;
-}
-
-.time:hover {
-  color: $foreground;
-}
-
-.music_inner {
-  font-weight: bold;
-  margin-top: 6px;
-  margin-bottom: 4px;
-}
-
-.music:hover {
-  color: $foreground;
+    font-weight: bold;
+    color: $accent;
+    padding: 0px;
+    margin: 5px;
 }
 
 menu {
-  all: unset;
-  padding: 5px;
-  background-color: $background;
-  color: $foreground;
-  border: 1px solid $accent;
+    all: unset;
+    padding: 5px;
+    background-color: $background;
+    color: $foreground;
+    border: 1px solid $accent;
+    border-radius: 0px;
 
-  menuitem {
-    border-radius: 5px;
-    padding: 8px 12px;
-    background-color: transparent;
-    transition: all .2s ease;
+    menuitem {
+        padding: 8px 12px;
+        background-color: transparent;
+        transition: all .2s ease;
 
-    &:backdrop {
-      background-color: $background;
+        &:backdrop {
+            background-color: $background;
+        }
     }
-  }
 
-  menuitem arrow {
-    min-width: 16px;
-    min-height: 16px;
+    menuitem arrow {
+        min-width: 16px;
+        min-height: 16px;
 
-    &:dir(ltr) {
-      -gtk-icon-source: -gtk-icontheme('pan-end-symbolic');
-      margin-left: 10px;
-      margin-right: 0;
+        &:dir(ltr) {
+            -gtk-icon-source: -gtk-icontheme('pan-end-symbolic');
+            margin-left: 10px;
+            margin-right: 0;
+        }
     }
-  }
 
-  menuitem:hover {
-    background-color: $accent;
-    color: $background;
-    border-radius: 0;
-  }
+    menuitem:hover {
+        background-color: $accent;
+        color: $background;
+    }
 }
 
 tooltip {
-  background-color: $background;
-  border: 1px solid $accent;
-  color: $foreground;
-  min-width: 16px;
-  min-height: 16px;
-  padding: 8px;
-  font-weight: normal;
-}
-
-.cal-box {
-  all: unset;
-  background-color: $background;
-  border: 1px solid $accent;
-  font-weight: bold;
-  .cal-inner-box {
-    padding: 1rem 1rem .2rem;
-
-    .cal {
-      &.highlight {
-        padding: 10rem;
-      }
-
-      padding: .8rem .25rem 0rem;
-      margin-left: 10px;
-    }
-  }
-}
-
-calendar:selected {
-  color: $accent;
-}
-
-calendar.header {
-  color: $accent;
-  font-weight: bold;
-}
-
-calendar.button {
-  color: $regular4;
-}
-calendar.highlight {
-  color: $regular4;
-  font-weight: bold;
-}
-
-calendar:indeterminate {
-  color: $background;
+    border-radius: 0px;
+    background-color: $background;
+    border: 1px solid $accent;
+    color: $foreground;
+    min-width: 16px;
+    min-height: 16px;
+    padding: 8px;
+    font-weight: normal;
 }

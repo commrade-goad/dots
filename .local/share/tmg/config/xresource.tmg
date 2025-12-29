@@ -1,0 +1,52 @@
+%
+lib = require("config.wrapper")
+c = lib.colors
+
+function put(stuff)
+    return lib.num_to_hex(stuff)
+end
+%\
+\
+! ---- Font ----
+st.font: %$c.font%:size=%$c.font_size + 2%
+
+! ---- Colors ----
+st.color0:  %$put(c.t_d_black)%
+st.color1:  %$put(c.t_d_red)%
+st.color2:  %$put(c.t_d_green)%
+st.color3:  %$put(c.t_d_yellow)%
+st.color4:  %$put(c.t_d_blue)%
+st.color5:  %$put(c.t_d_magenta)%
+st.color6:  %$put(c.t_d_cyan)%
+st.color7:  %$put(c.t_n_white)%
+st.color8:  %$put(c.t_n_black)%
+st.color9:  %$put(c.t_b_red)%
+st.color10: %$put(c.t_b_green)%
+st.color11: %$put(c.t_b_yellow)%
+st.color12: %$put(c.t_b_blue)%
+st.color13: %$put(c.t_b_magenta)%
+st.color14: %$put(c.t_b_cyan)%
+st.color15: %$put(c.t_b_white)%
+
+! ---- Main colors ----
+st.background:  %$put(c.bgcolor)%
+st.foreground:  %$put(c.fgcolor)%
+st.cursorColor: %$put(c.accent1)%
+
+! ---- Normal colors ----
+dwm.normbgcolor:     %$put(c.bgcolor)%
+dwm.normbordercolor: %$put(c.inactive)%
+dwm.normfgcolor:     %$put(c.fgcolor)%
+
+! ---- Selected colors ----
+dwm.selbgcolor:      %$put(c.accent1)%
+dwm.selbordercolor:  %$put(c.accent1)%
+dwm.selfgcolor:      %$put(c.bgcolor)%
+
+! ---- Settings ----
+dwm.borderpx:   2
+dwm.snap:       32
+dwm.showbar:    1
+dwm.topbar:     1
+dwm.nmaster:    1
+dwm.resizehints: 1

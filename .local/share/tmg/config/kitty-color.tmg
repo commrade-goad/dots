@@ -1,0 +1,58 @@
+%
+lib = require("config.wrapper")
+c = lib.colors
+
+function put(stuff)
+    return lib.num_to_hex(stuff)
+end
+%\
+\
+foreground               %$put(c.fgcolor)%
+background               %$put(c.bgcolor)%
+selection_foreground     %$put(c.bgcolor)%
+selection_background     %$put(c.fgcolor)%
+
+cursor                   %$put(c.accent1)%
+cursor_text_color        %$put(c.bgcolor)%
+
+url_color                %$put(c.t_b_magenta)%
+
+active_tab_foreground    %$put(c.fgcolor)%
+active_tab_background    %$put(c.t_n_black)%
+inactive_tab_foreground  %$put(c.t_b_black)%
+inactive_tab_background  %$put(c.bgcolor)%
+
+active_border_color      %$put(c.t_n_green)%
+inactive_border_color    %$put(c.t_select_color)%
+
+# black
+color0   %$put(c.t_n_black)%
+color8   %$put(c.t_b_black)%
+
+# red
+color1   %$put(c.t_n_red)%
+color9   %$put(c.t_b_red)%
+
+# green
+color2   %$put(c.t_n_green)%
+color10  %$put(c.t_b_green)%
+
+# yellow
+color3   %$put(c.t_n_yellow)%
+color11  %$put(c.t_b_yellow)%
+
+# blue
+color4   %$put(c.t_n_blue)%
+color12  %$put(c.t_b_blue)%
+
+# magenta
+color13  %$put(c.t_b_magenta)%
+color5   %$put(c.t_n_magenta)%
+
+# cyan
+color6   %$put(c.t_n_cyan)%
+color14  %$put(c.t_b_cyan)%
+
+# white
+color7   %$put(c.t_n_white)%
+color15  %$put(c.t_b_white)%
